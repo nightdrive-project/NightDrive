@@ -1,0 +1,18 @@
+# NightDrive
+
+An open app suite for RSNAV Android head units fitted to Audi cars.
+
+NightDrive replaces the unit's stock apps with its own: home screen, car alerts, digital gauges, media, phone,
+sound/EQ and settings. It installs alongside the stock software, and every change it makes can be switched back to
+stock from its own Settings.
+
+## Status
+
+Early development. The code and documentation will be published here once they are tidied up and tested on real
+units. Nothing is ready to install yet.
+
+## Unofficial
+
+NightDrive is a community project. It is not affiliated with, endorsed by or supported by Audi AG or RSNAV.
+Audi, MMI and RS are trademarks of their owners and are used here only to say which cars and units NightDrive works
+with.
