@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/nightdrive-logo-dark.svg">
+    <img alt="NightDrive: open suite for RSNAV units" src="assets/brand/nightdrive-logo-light.svg" width="560">
+  </picture>
+</p>
+
 # NightDrive
 
 An open app suite for RSNAV Android head units fitted to Audi cars.
