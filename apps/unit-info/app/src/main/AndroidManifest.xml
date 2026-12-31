@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- No permissions at all: no internet, no location, no storage, no contacts. Without INTERNET, Android itself stops this app from sending anything. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- The only apps it can look up: the unit's own factory apps, by exact name (version numbers only). Android hides all others from it on Android 11 and later. -->
+    <queries>
+        <package android:name="com.hc.maincontroller" />
+        <package android:name="com.hc.audimmi" />
+        <package android:name="com.hc.backcar" />
+        <package android:name="com.hc.bluetooth" />
+        <package android:name="com.hc.ahd_dvr" />
+        <package android:name="com.hc.ahdrearview" />
+        <package android:name="com.zjinnova.zlink" />
+        <package android:name="com.mct.luxurycar.setting" />
+        <package android:name="com.mct.audiosetting" />
+        <package android:name="com.mct.luxurycar.alert" />
+    </queries>
+    <application android:label="@string/app_name" android:allowBackup="false" android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
+        <activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|uiMode|density">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

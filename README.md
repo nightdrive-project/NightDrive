@@ -15,8 +15,11 @@ stock from its own Settings.
 
 ## Status
 
-Early development. The code and documentation will be published here once they are tidied up and tested on real
-units. Nothing is ready to install yet.
+Early development. The suite's code and documentation will be published here once they are tidied up and tested on
+real units. It is not ready to install yet.
+
+**You can help now:** [NightDrive Unit Info](apps/unit-info/) is a small app that shows your unit's screen and hardware
+details, so NightDrive can be made to fit it. It has no internet access; you decide whether to send us what it shows.
 
 ## Unofficial
 

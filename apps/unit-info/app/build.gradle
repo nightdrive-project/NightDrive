@@ -1,0 +1,45 @@
+plugins {
+    id "com.android.application"
+    id "org.jetbrains.kotlin.android"
+}
+android {
+    namespace "org.nightdrive.unitinfo"
+    compileSdk 34
+    defaultConfig {
+        applicationId "org.nightdrive.unitinfo"
+        minSdk 28
+        targetSdk 33
+        versionCode 1
+        versionName "1.0"
+    }
+    buildFeatures { buildConfig true }
+    // Where the QR code's email goes. The test build uses an address that belongs to nobody; a release build needs the real one: -PresultsEmail=...
+    buildTypes {
+        debug { buildConfigField "String", "RESULTS_EMAIL", '"test@example.com"' }
+        release { buildConfigField "String", "RESULTS_EMAIL", "\"${findProperty('resultsEmail') ?: ''}\"" }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    kotlinOptions { jvmTarget = "17" }
+    testOptions { unitTests.returnDefaultValues = true }
+}
+dependencies {
+    implementation "com.google.zxing:core:3.5.3"        // draws the QR code, on the unit itself
+    testImplementation "junit:junit:4.13.2"
+}
+
+// The promise of this app is that it cannot send anything: the build fails if ANY permission ends up in the finished manifest, whoever added it.
+tasks.matching { it.name == "packageRelease" }.configureEach {
+    def set = providers.gradleProperty("resultsEmail").isPresent()
+    doFirst { if (!set) throw new GradleException("a release needs the results address: -PresultsEmail=...") }
+}
+androidComponents {
+    onVariants(selector().all()) { v ->
+        def name = v.name.capitalize()
+        def check = tasks.register("check${name}HasNoPermissions") {
+            def manifest = v.artifacts.get(com.android.build.api.artifact.SingleArtifact.MERGED_MANIFEST.INSTANCE)
+            inputs.file(manifest)
+            doLast { if (manifest.get().asFile.text.contains("<uses-permission")) throw new GradleException("the manifest asks for a permission; this app must have none") }
+        }
+        tasks.matching { it.name == "assemble${name}" || it.name == "test${name}UnitTest" }.configureEach { dependsOn check }
+    }
+}
