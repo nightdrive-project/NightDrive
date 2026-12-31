@@ -16,10 +16,10 @@ import kotlin.math.roundToInt
 
 /** Everything the app reads, in one place. Reading only: nothing on the unit is changed. */
 class Collector(private val activity: Activity) {
-    fun collect(unit: String, screen: String, mcu: String, car: String): Report {
-        val items = mutableListOf(Item("Unit", unit), Item("Screen size", screen), Report.item("MCU version", mcu), Report.item("Car", car))
+    fun collect(unit: String, screen: String, car: String, mcu: String): Report {
+        val items = mutableListOf(Item("Unit", unit), Item("Screen size", screen), Report.item("Car", car))
         group(items, "Your answers") {}
-        group(items, "Screen", ::display); group(items, "System", ::system); group(items, "Hardware", ::hardware); group(items, "Factory apps", ::factoryApps)
+        group(items, "Screen", ::display); group(items, "System", ::system); group(items, "Hardware") { it += Report.item("MCU version", mcu); hardware(it) }; group(items, "Factory apps", ::factoryApps)
         return Report(BuildConfig.VERSION_NAME, items)
     }
 
@@ -104,6 +104,6 @@ class Collector(private val activity: Activity) {
     companion object {
         /** The same list as <queries> in the manifest. */
         val FACTORY_APPS = listOf("com.hc.maincontroller", "com.hc.audimmi", "com.hc.backcar", "com.hc.bluetooth", "com.hc.ahd_dvr", "com.hc.ahdrearview", "com.zjinnova.zlink",
-            "com.mct.luxurycar.setting", "com.mct.audiosetting", "com.mct.luxurycar.alert")
+            "com.mct.luxurycar.setting", "com.mct.audiosetting", "com.mct.luxurycar.alert", "james.dsp", "com.baony.avm360", "com.rsnav.diplay.s3")
     }
 }

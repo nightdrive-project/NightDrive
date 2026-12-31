@@ -9,10 +9,10 @@ android {
         applicationId "org.nightdrive.unitinfo"
         minSdk 28
         targetSdk 33
-        versionCode 1
-        versionName "1.0"
+        versionCode 2
+        versionName "1.1"
     }
-    buildFeatures { buildConfig true }
+    buildFeatures { buildConfig true; aidl true }        // aidl: the factory controller app's interface, see McuVersion.kt
     // Where the QR code's email goes. The test build uses an address that belongs to nobody; a release build needs the real one: -PresultsEmail=...
     buildTypes {
         debug { buildConfigField "String", "RESULTS_EMAIL", '"test@example.com"' }

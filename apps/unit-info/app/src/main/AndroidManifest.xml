@@ -13,6 +13,9 @@
         <package android:name="com.mct.luxurycar.setting" />
         <package android:name="com.mct.audiosetting" />
         <package android:name="com.mct.luxurycar.alert" />
+        <package android:name="james.dsp" />
+        <package android:name="com.baony.avm360" />
+        <package android:name="com.rsnav.diplay.s3" />
     </queries>
     <application android:label="@string/app_name" android:allowBackup="false" android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
         <activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|uiMode|density">

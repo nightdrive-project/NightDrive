@@ -25,28 +25,27 @@ import java.io.File
 class MainActivity : Activity() {
     private var unit = NOT_ANSWERED
     private var screen = NOT_ANSWERED
-    private var mcu = NOT_ANSWERED
+    private var mcu = "asking"
+    private var question: McuVersion? = null
     private var car = NOT_ANSWERED
     private lateinit var root: FrameLayout
     private lateinit var list: LinearLayout
     private lateinit var unitButton: Button
     private lateinit var screenButton: Button
-    private lateinit var mcuButton: Button
     private lateinit var carButton: Button
     private var qr: View? = null
     private lateinit var report: Report
 
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
-        state?.let { unit = it.getString("unit", unit); screen = it.getString("screen", screen); mcu = it.getString("mcu", mcu); car = it.getString("car", car) }
+        state?.let { unit = it.getString("unit", unit); screen = it.getString("screen", screen); car = it.getString("car", car) }
         root = FrameLayout(this).apply { setBackgroundColor(BACKGROUND); fitsSystemWindows = true }
         list = column()
         unitButton = button("") { choose("Which unit do you have?", UNIT_CHOICES) { unit = it } }
         screenButton = button("") { choose("What size is the screen?", SCREEN_CHOICES) { screen = it } }
-        mcuButton = button("") { ask("MCU version", "You find it in the unit's own Settings, under Version Information. Copy the MCU line. If typing is a nuisance, skip this and send a photo of that page instead.", mcu) { mcu = it } }
         carButton = button("") { ask("Your car", "Model and year, for example: A4 2012. Please no number plate.", car) { car = it } }
         val questions = column().apply {
-            addView(text("Four questions (optional)", 18f, bold = true)); addView(unitButton); addView(screenButton); addView(mcuButton); addView(carButton)
+            addView(text("Three questions (optional)", 18f, bold = true)); addView(unitButton); addView(screenButton); addView(carButton)
             addView(text("Then scan the code with your phone, or save the file, and send it yourself to whoever gave you this app. The app has no internet access and cannot send anything.", 14f))
         }
         // always in view, also on a screen only 480 pixels high; the questions above them scroll
@@ -62,14 +61,16 @@ class MainActivity : Activity() {
             addView(side, LinearLayout.LayoutParams(0, MATCH_PARENT, 2f)); addView(scroll(list), LinearLayout.LayoutParams(0, MATCH_PARENT, 3f))
         }, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
         setContentView(root)
-        root.post { refresh() }          // the system bars are known once the window is up
+        root.post { refresh(); question = McuVersion(this) { v -> mcu = v ?: Report.NOT_READABLE; if (!isDestroyed) refresh() }.also { it.ask() } }          // the system bars are known once the window is up
     }
 
-    override fun onSaveInstanceState(out: Bundle) { super.onSaveInstanceState(out); out.putString("unit", unit); out.putString("screen", screen); out.putString("mcu", mcu); out.putString("car", car) }
+    override fun onDestroy() { super.onDestroy(); question?.finish() }
+
+    override fun onSaveInstanceState(out: Bundle) { super.onSaveInstanceState(out); out.putString("unit", unit); out.putString("screen", screen); out.putString("car", car) }
 
     private fun refresh() {
-        report = Collector(this).collect(unit, screen, mcu, car)
-        unitButton.text = "Unit: $unit"; screenButton.text = "Screen size: $screen"; mcuButton.text = "MCU version: $mcu"; carButton.text = "Car: $car"
+        report = Collector(this).collect(unit, screen, car, mcu)
+        unitButton.text = "Unit: $unit"; screenButton.text = "Screen size: $screen"; carButton.text = "Car: $car"
         list.removeAllViews()
         list.addView(text("Everything this app collects", 22f, bold = true))
         for ((name, items) in report.items.groupBy { it.group }) {

@@ -36,7 +36,7 @@ val NEVER_READ = listOf(
     "Serial numbers and hardware addresses", "The apps you installed", "Photos, music and other files", "Anything from your car (only what you type in)",
 )
 
-/** The questions only the owner can answer (the MCU version and the car are typed in). Optional. */
+/** The questions only the owner can answer (the car is typed in). Optional. */
 val UNIT_CHOICES = listOf("S3", "S4 Pro", "S4 Ultimate", "S4, not sure which", "S5 Pro", "S5 Ultimate", "S5, not sure which", "Other", "Not sure")
 val SCREEN_CHOICES = listOf("8.8\" or 8.9\"", "9\"", "10.25\"", "12.3\"", "Other", "Not sure")
 const val NOT_ANSWERED = "not answered"
